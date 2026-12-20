@@ -1,3 +1,6 @@
+let lastReportText = "";
+const HISTORY_KEY = "scamDetectorHistory";
+
 function testSample(sampleUrl) {
     document.getElementById("urlInput").value = sampleUrl;
     analyzeLink();
@@ -18,11 +21,11 @@ function analyzeLink() {
     }
 
     const urlMatch = rawInput.match(/(https?:\/\/[^\s]+|[a-zA-Z0-9-]+\.[a-zA-Z]{2,}[^\s]*)/);
-    let urlToCheck = urlMatch ? urlMatch[0] : rawInput;
+    const urlToCheck = urlMatch ? urlMatch[0] : rawInput;
     const lowerUrl = urlToCheck.toLowerCase();
 
     let risk = 0;
-    let reasons = [];
+    const reasons = [];
 
     if (lowerUrl.startsWith("http://")) {
         risk += 25;
@@ -35,13 +38,13 @@ function analyzeLink() {
     }
 
     const riskyTLDs = [".xyz", ".top", ".tk", ".ml", ".ga", ".cf", ".gq", ".click", ".loan", ".win", ".buzz"];
-    if (riskyTLDs.some(tld => lowerUrl.includes(tld))) {
+    if (riskyTLDs.some(function(tld) { return lowerUrl.includes(tld); })) {
         risk += 30;
         reasons.push("Danger: Ismein suspicious domain extension (.xyz, .top, .tk) ka use hua hai.");
     }
 
     const scamWords = ["free", "yojana", "laptop", "lottery", "winner", "kyc", "urgent", "verify", "prize", "claim", "bonus", "gift", "recharge", "cashback"];
-    const foundWords = scamWords.filter(word => lowerUrl.includes(word));
+    const foundWords = scamWords.filter(function(word) { return lowerUrl.includes(word); });
     if (foundWords.length > 0) {
         risk += 25;
         reasons.push("Danger: Lalach ya darane wale shabd mile hain: " + foundWords.join(", "));
@@ -49,8 +52,8 @@ function analyzeLink() {
 
     const brands = ["sbi", "hdfc", "icici", "paytm", "phonepe", "gpay", "amazon", "flipkart", "uidai", "gov"];
     const officialDomains = ["sbi.co.in", "hdfcbank.com", "icicibank.com", "paytm.com", "phonepe.com", "amazon.in", "amazon.com", "flipkart.com", "uidai.gov.in"];
-    const mentionsBrand = brands.some(brand => lowerUrl.includes(brand));
-    const isOfficial = officialDomains.some(domain => lowerUrl.includes(domain));
+    const mentionsBrand = brands.some(function(brand) { return lowerUrl.includes(brand); });
+    const isOfficial = officialDomains.some(function(domain) { return lowerUrl.includes(domain); });
 
     if (mentionsBrand && !isOfficial) {
         risk += 35;
@@ -63,7 +66,7 @@ function analyzeLink() {
     }
 
     const shorteners = ["bit.ly", "tinyurl.com", "t.co", "rb.gy", "cutt.ly", "is.gd"];
-    if (shorteners.some(s => lowerUrl.includes(s))) {
+    if (shorteners.some(function(s) { return lowerUrl.includes(s); })) {
         risk += 20;
         reasons.push("Warning: Yeh ek shortened link hai jo asli website ka address chhupa raha hai.");
     }
@@ -82,35 +85,15 @@ function analyzeLink() {
         risk = 100;
     }
 
+    let label = "LIKELY SAFE";
     resultBox.classList.remove("hidden");
     detectedUrlEl.textContent = "Checked URL: " + urlToCheck;
     riskScoreEl.textContent = "Risk Score: " + risk + "%";
     progressFill.style.width = risk + "%";
 
     if (risk >= 55) {
-        statusText.textContent = "HIGH SCAM RISK!";
+        label = "HIGH SCAM RISK!";
+        statusText.textContent = label;
         statusText.style.color = "#ef4444";
         riskScoreEl.style.background = "rgba(239, 68, 68, 0.2)";
-        riskScoreEl.style.color = "#fca5a5";
-        progressFill.style.background = "#ef4444";
-    } else if (risk >= 25) {
-        statusText.textContent = "SUSPICIOUS LINK";
-        statusText.style.color = "#f59e0b";
-        riskScoreEl.style.background = "rgba(245, 158, 11, 0.2)";
-    riskScoreEl.style.color = "#fcd34d";
-    progressFill.style.background = "#f59e0b";
-} else {
-    statusText.textContent = "LIKELY SAFE";
-    statusText.style.color = "#22c55e";
-    riskScoreEl.style.background = "rgba(34, 197, 94, 0.2)";
-    riskScoreEl.style.color = "#86efac";
-    progressFill.style.background = "#22c55e";
-}
-
-reasonsList.innerHTML = "";
-reasons.forEach(function(reason) {
-    const li = document.createElement("li");
-    li.textContent = reason;
-    reasonsList.appendChild(li);
-});
-}
+        riskScoreEl.style.color

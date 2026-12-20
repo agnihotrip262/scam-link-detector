@@ -10,7 +10,7 @@
     <div class="container">
         <div class="header">
             <span class="badge">CYBER SAFETY TOOL</span>
-            <h1>🛡️ Scam & Phishing Link Detector</h1>
+            <h1>Scam & Phishing Link Detector</h1>
             <p class="subtitle">Koi bhi suspicious link ya WhatsApp message neeche paste karein aur check karein ki woh Safe hai ya Scam.</p>
         </div>
 
@@ -22,7 +22,7 @@
         <div class="sample-links">
             <span>Try Demo:</span>
             <button class="sample-btn danger" onclick="testSample('http://sbi-kyc-urgent-update.xyz')">Fake Bank Link</button>
-            <button class="sample-btn safe" onclick="testSample('https://github.com')">Safe Link</button>
+            <button class="sample-btn safe" onclick="testSample('https://github.com/agnihotrip262')">Safe Link</button>
         </div>
 
         <div id="resultBox" class="result-box hidden">
@@ -36,6 +36,15 @@
             <p id="detectedUrl" class="detected-url"></p>
             <h3>Analysis Report:</h3>
             <ul id="reasonsList"></ul>
+            <button id="copyBtn" class="copy-btn" onclick="copyReport()">Copy Report for WhatsApp</button>
+        </div>
+
+        <div id="historyBox" class="history-box hidden">
+            <div class="history-header">
+                <h3>Recent Scans</h3>
+                <button class="clear-btn" onclick="clearHistory()">Clear</button>
+            </div>
+            <ul id="historyList"></ul>
         </div>
     </div>
 
