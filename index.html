@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Scam & Phishing Link Detector</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <span class="badge">CYBER SAFETY TOOL</span>
+            <h1>🛡️ Scam & Phishing Link Detector</h1>
+            <p class="subtitle">Koi bhi suspicious link ya WhatsApp message neeche paste karein aur check karein ki woh Safe hai ya Scam.</p>
+        </div>
+
+        <div class="input-box">
+            <input type="text" id="urlInput" placeholder="Yahan link paste karein... (e.g. http://free-laptop-yojana.xyz)">
+            <button id="checkBtn" onclick="analyzeLink()">Check Link</button>
+        </div>
+
+        <div class="sample-links">
+            <span>Try Demo:</span>
+            <button class="sample-btn danger" onclick="testSample('http://sbi-kyc-urgent-update.xyz')">Fake Bank Link</button>
+            <button class="sample-btn safe" onclick="testSample('https://github.com')">Safe Link</button>
+        </div>
+
+        <div id="resultBox" class="result-box hidden">
+            <div class="status-header">
+                <h2 id="statusText">Status</h2>
+                <span id="riskScore" class="score-pill">Risk: 0%</span>
+            </div>
+            <div class="progress-bar">
+                <div id="progressFill" class="progress-fill"></div>
+            </div>
+            <p id="detectedUrl" class="detected-url"></p>
+            <h3>Analysis Report:</h3>
+            <ul id="reasonsList"></ul>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
