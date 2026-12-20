@@ -96,4 +96,77 @@ function analyzeLink() {
         statusText.textContent = label;
         statusText.style.color = "#ef4444";
         riskScoreEl.style.background = "rgba(239, 68, 68, 0.2)";
-        riskScoreEl.style.color
+       riskScoreEl.style.color = "#fca5a5";
+        progressFill.style.background = "#ef4444";
+    } else if (risk >= 25) {
+        label = "SUSPICIOUS LINK";
+        statusText.textContent = label;
+        statusText.style.color = "#f59e0b";
+        riskScoreEl.style.background = "rgba(245, 158, 11, 0.2)";
+        riskScoreEl.style.color = "#fcd34d";
+        progressFill.style.background = "#f59e0b";
+    } else {
+        statusText.textContent = label;
+        statusText.style.color = "#22c55e";
+        riskScoreEl.style.background = "rgba(34, 197, 94, 0.2)";
+        riskScoreEl.style.color = "#86efac";
+        progressFill.style.background = "#22c55e";
+    }
+
+    reasonsList.innerHTML = "";
+    reasons.forEach(function(reason) {
+        const li = document.createElement("li");
+        li.textContent = reason;
+        reasonsList.appendChild(li);
+    });
+
+    lastReportText = "Scam Check Result: " + label + " (Risk: " + risk + "%)\nURL: " + urlToCheck + "\n- " + reasons.join("\n- ");
+    saveHistory(urlToCheck, label, risk);
+}
+
+function copyReport() {
+    if (!lastReportText) {
+        return;
+    }
+    navigator.clipboard.writeText(lastReportText).then(function() {
+        const btn = document.getElementById("copyBtn");
+        btn.textContent = "Report Copied!";
+        setTimeout(function() {
+            btn.textContent = "Copy Report for WhatsApp";
+        }, 1800);
+    });
+}
+
+function saveHistory(url, label, risk) {
+    const saved = JSON.parse(localStorage.getItem(HISTORY_KEY) || "[]");
+    saved.unshift(label + " (" + risk + "%) - " + url);
+    localStorage.setItem(HISTORY_KEY, JSON.stringify(saved.slice(0, 5)));
+    renderHistory();
+}
+
+function renderHistory() {
+    const historyBox = document.getElementById("historyBox");
+    const historyList = document.getElementById("historyList");
+    if (!historyBox || !historyList) {
+        return;
+    }
+    const saved = JSON.parse(localStorage.getItem(HISTORY_KEY) || "[]");
+    if (saved.length === 0) {
+        historyBox.classList.add("hidden");
+        return;
+    }
+    historyBox.classList.remove("hidden");
+    historyList.innerHTML = "";
+    saved.forEach(function(entry) {
+        const li = document.createElement("li");
+        li.textContent = entry;
+        historyList.appendChild(li);
+    });
+}
+
+function clearHistory() {
+    localStorage.removeItem(HISTORY_KEY);
+    renderHistory();
+}
+
+renderHistory(); 
